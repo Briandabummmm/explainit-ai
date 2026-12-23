@@ -18,21 +18,11 @@ const messageInput = document.getElementById("messageInput");
 const messages = document.getElementById("messages");
 const welcome = document.getElementById("welcome");
 const chatHistory = document.getElementById("chatHistory");
-
-// Create AI controls in the existing top bar.
-const topbar = document.querySelector(".topbar-right");
-
-if (topbar) {
-  topbar.innerHTML = `
-    <span class="status" id="aiStatus">AI NOT LOADED</span>
-    <button class="topbar-button" id="loadAIButton">
-      Load Local AI
-    </button>
-  `;
-}
-
+const sendButton = document.getElementById("sendButton");
 const aiStatus = document.getElementById("aiStatus");
 const loadAIButton = document.getElementById("loadAIButton");
+messageInput.disabled = true;
+sendButton.disabled = true;
 
 const style = document.createElement("style");
 
@@ -137,7 +127,8 @@ const selectedModelId = adapter.features.has("shader-f16")
     );
 
     setStatus("LOCAL AI READY", "ready");
-
+    messageInput.disabled = false;
+    sendButton.disabled = false;
     loadAIButton.textContent = "AI Ready";
     welcome.style.display = "none";
 
