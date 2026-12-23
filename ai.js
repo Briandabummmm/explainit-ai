@@ -1,5 +1,7 @@
 
-const MODEL_ID = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+const MODEL_ID_F16 = "SmolLM2-360M-Instruct-q4f16_1-MLC";
+
+const MODEL_ID_F32 = "SmolLM2-360M-Instruct-q4f32_1-MLC";
 
 let engine = null;
 let isLoading = false;
@@ -110,12 +112,21 @@ async function loadAI() {
   setStatus("STARTING AI...", "loading");
 
   try {
+    const adapter = await navigator.gpu.requestAdapter();
+
+if (!adapter) {
+  throw new Error("No compatible GPU adapter found.");
+}
+
+const selectedModelId = adapter.features.has("shader-f16")
+  ? MODEL_ID_F16
+  : MODEL_ID_F32;
     const webllm = await import(
       "https://esm.run/@mlc-ai/web-llm"
     );
 
     engine = await webllm.CreateMLCEngine(
-      MODEL_ID,
+      selectedModelId,
       {
         initProgressCallback: (progress) => {
           setStatus("DOWNLOADING MODEL...", "loading");
