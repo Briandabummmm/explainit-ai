@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExplainIt AI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #101116;
+  --sidebar: #17181f;
+  --panel: #1d1f28;
+  --border: #292b35;
+  --text: #f4f4f5;
+  --muted: #9699a6;
+  --accent: #8b85ff;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 265px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 23px 17px;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+  padding: 5px 9px 28px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.new-chat {
+  background: #252631;
+  border: 1px solid #363744;
+  color: white;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.new-chat:hover {
+  background: #30313f;
+  border-color: var(--accent);
+}
+
+.sidebar-label {
+  color: #777b89;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin: 30px 9px 14px;
+}
+
+.chat-history {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+}
+
+.history-item {
+  padding: 12px;
+  color: #b8b9c3;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-item:hover {
+  background: #252631;
+  color: white;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 15px 9px;
+  border-top: 1px solid var(--border);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7770e9, #b19cff);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.profile-text strong {
+  display: block;
+  font-size: 12px;
+}
+
+.profile-text small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: 67px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+
+.topbar-title {
+  font-size: 13px;
+  color: #c9c9d2;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.status {
+  color: #8ac9a9;
+  font-size: 10px;
+  letter-spacing: .6px;
+}
+
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #65c995;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.topbar-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: #bbbcc7;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.topbar-button:hover {
+  border-color: var(--accent);
+  color: white;
+}
+
+/* CHAT AREA */
+
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 20px;
+}
+
+.welcome {
+  margin: auto;
+  text-align: center;
+  max-width: 650px;
+  padding: 25px 10px;
+}
+
+.welcome-icon {
+  width: 67px;
+  height: 67px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #7770e9, #a18cff);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 27px;
+  font-size: 30px;
+  box-shadow: 0 10px 35px #7567e633;
+}
+
+.welcome h1 {
+  font-size: clamp(27px, 4vw, 39px);
+  letter-spacing: -1.3px;
+  margin-bottom: 14px;
+}
+
+.welcome h1 span {
+  color: var(--accent);
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 37px;
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  text-align: left;
+}
+
+.suggestion {
+  background: #191a22;
+  border: 1px solid var(--border);
+  padding: 17px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .2s;
+  color: white;
+}
+
+.suggestion:hover {
+  border-color: var(--accent);
+  background: #20212b;
+  transform: translateY(-2px);
+}
+
+.suggestion strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.suggestion small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* MESSAGES */
+
+.messages {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: auto 0;
+}
+
+.message {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+}
+
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #282936;
+  font-size: 15px;
+}
+
+.message.user .message-avatar {
+  background: #38334f;
+}
+
+.message-content {
+  padding-top: 8px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #d4d4dc;
+  overflow-wrap: anywhere;
+}
+
+.message-name {
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* INPUT AREA */
+
+.input-area {
+  padding: 17px 20px 12px;
+  width: 100%;
+}
+
+.input-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #1c1d26;
+  border: 1px solid #373947;
+  border-radius: 13px;
+  padding: 11px 12px;
+  transition: .2s;
+}
+
+.input-wrap:focus-within {
+  border-color: #8178ec;
+  box-shadow: 0 0 0 3px #8178ec18;
+}
+
+.input-wrap textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  resize: none;
+  padding: 8px 5px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  min-height: 43px;
+  max-height: 130px;
+}
+
+.input-wrap textarea::placeholder {
+  color: #818391;
+}
+
+.input-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 3px;
+}
+
+.input-hint {
+  color: #777a89;
+  font-size: 10px;
+}
+
+.send-button {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.send-button:hover {
+  background: #a49cff;
+  transform: translateY(-2px);
+}
+
+.disclaimer {
+  max-width: 760px;
+  margin: 11px auto 0;
+  text-align: center;
+  color: #777a85;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* MOBILE */
+
+.mobile-menu {
+  display: none;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+@media(max-width:750px) {
+  .sidebar {
+    position: fixed;
+    left: -270px;
+    top: 0;
+    bottom: 0;
+    z-index: 10;
+    transition: .25s;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .topbar {
+    padding: 0 15px;
+  }
+
+  .suggestions {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome {
+    padding: 15px 0;
+  }
+
+  .chat-area {
+    padding: 20px 15px;
+  }
+
+  .input-area {
+    padding: 12px;
+  }
+
+  .status {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="logo">ExplainIt <span>AI</span></div>
+
+    <button class="new-chat" id="newChat">
+      + &nbsp; New conversation
+    </button>
+
+    <div class="sidebar-label">YOUR CHATS</div>
+
+    <div class="chat-history" id="chatHistory"></div>
+
+    <div class="sidebar-bottom">
+      <div class="user-profile">
+        <div class="avatar">U</div>
+        <div class="profile-text">
+          <strong>Guest User</strong>
+          <small>Free account</small>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN AREA -->
+
+  <main class="main">
+
+    <header class="topbar">
+
+      <div class="topbar-title">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        &nbsp; New conversation
+      </div>
+
+      <div class="topbar-right">
+        <span class="status">INTERFACE PREVIEW</span>
+        <button class="topbar-button">About</button>
+      </div>
+
+    </header>
+
+    <!-- CHAT WINDOW -->
+
+    <section class="chat-area" id="chatArea">
+
+      <div class="welcome" id="welcome">
+
+        <div class="welcome-icon">✦</div>
+
+        <h1>What can I help you <span>with?</span></h1>
+
+        <p>
+          Ask questions, explore ideas, solve problems,
+          or learn something new.
+          <br>
+          Welcome to ExplainIt AI.
+        </p>
+
+        <div class="suggestions">
+
+          <button class="suggestion" data-prompt="Explain how artificial intelligence works.">
+            <strong>✦ &nbsp; Learn something</strong>
+            <small>Explore new topics and understand complicated ideas.</small>
+          </button>
+
+          <button class="suggestion" data-prompt="Help me brainstorm a creative project.">
+            <strong>◈ &nbsp; Brainstorm ideas</strong>
+            <small>Develop creative ideas and discover new possibilities.</small>
+          </button>
+
+          <button class="suggestion" data-prompt="Help me understand a programming problem.">
+            <strong>⌘ &nbsp; Coding help</strong>
+            <small>Understand programming and solve coding problems.</small>
+          </button>
+
+          <button class="suggestion" data-prompt="Help me write something professional.">
+            <strong>✎ &nbsp; Writing help</strong>
+            <small>Improve writing, organize thoughts, and create content.</small>
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+    </section>
+
+    <!-- MESSAGE INPUT -->
+
+    <div class="input-area">
+
+      <div class="input-wrap">
+
+        <textarea
+          id="messageInput"
+          placeholder="Message ExplainIt AI..."
+          rows="1"
+        ></textarea>
+
+        <div class="input-bottom">
+          <span class="input-hint">Ask anything. Explore everything.</span>
+
+          <button class="send-button" id="sendButton" aria-label="Send message">
+            ↑
+          </button>
+        </div>
+
+      </div>
+
+      <div class="disclaimer">
+        ExplainIt AI Preview · AI responses will be available after connecting the AI engine.
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+
+const messageInput = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
+const messages = document.getElementById("messages");
+const welcome = document.getElementById("welcome");
+const chatHistory = document.getElementById("chatHistory");
+
+let conversationCount = 0;
+
+function sendMessage(text) {
+
+  const message = text.trim();
+
+  if (!message) return;
+
+  welcome.style.display = "none";
+
+  messages.innerHTML += `
+    <div class="message user">
+      <div class="message-avatar">U</div>
+      <div class="message-content">
+        <span class="message-name">You</span>
+        ${escapeText(message)}
+      </div>
+    </div>
+
+    <div class="message">
+      <div class="message-avatar">✦</div>
+      <div class="message-content">
+        <span class="message-name">ExplainIt AI</span>
+        <span style="color:#aaa9b5">
+          This is a preview of ExplainIt AI. The AI engine
+          isn't connected yet. Our next development step
+          is connecting a real AI model so it can answer
+          your questions.
+        </span>
+      </div>
+    </div>
+  `;
+
+  conversationCount++;
+
+  const item = document.createElement("div");
+  item.className = "history-item";
+  item.textContent = message;
+  chatHistory.prepend(item);
+
+  messageInput.value = "";
+
+  document.getElementById("chatArea").scrollTop =
+    document.getElementById("chatArea").scrollHeight;
+}
+
+function escapeText(value) {
+  const div = document.createElement("div");
+  div.textContent = value;
+  return div.innerHTML;
+}
+
+sendButton.addEventListener("click", function() {
+  sendMessage(messageInput.value);
+});
+
+messageInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage(messageInput.value);
+  }
+});
+
+document.querySelectorAll(".suggestion").forEach(button => {
+  button.addEventListener("click", function() {
+    sendMessage(this.dataset.prompt);
+  });
+});
+
+document.getElementById("newChat").addEventListener("click", function() {
+  messages.innerHTML = "";
+  chatHistory.innerHTML = "";
+  welcome.style.display = "block";
+  messageInput.value = "";
+  document.querySelector(".topbar-title").innerHTML =
+    '<button class="mobile-menu" id="mobileMenu">☰</button> &nbsp; New conversation';
+});
+
+document.getElementById("mobileMenu").addEventListener("click", function() {
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
+</script>
+
+</body>
+</html>
