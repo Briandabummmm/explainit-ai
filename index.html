@@ -875,6 +875,213 @@ body::before {
   }
 }
 
+/* =================================
+   COSMIC AI CENTERPIECE
+================================= */
+
+.cosmic-centerpiece {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 35px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+/* AMBIENT GLOW */
+
+.cosmic-glow {
+  position: absolute;
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(121, 105, 255, .45),
+    rgba(70, 145, 255, .16) 48%,
+    transparent 75%
+  );
+
+  filter: blur(9px);
+  animation: cosmicPulse 4s ease-in-out infinite;
+}
+
+/* ORBITAL RINGS */
+
+.cosmic-ring {
+  position: absolute;
+  border: 1px solid rgba(158, 147, 255, .65);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ring-one {
+  width: 100px;
+  height: 100px;
+  border-color: rgba(136, 126, 255, .8);
+  animation: cosmicSpin 9s linear infinite;
+}
+
+.ring-two {
+  width: 135px;
+  height: 62px;
+  border-color: rgba(105, 200, 255, .8);
+  transform: rotate(-32deg);
+  animation: cosmicOrbit 11s linear infinite;
+}
+
+.ring-three {
+  width: 135px;
+  height: 62px;
+  border-color: rgba(173, 139, 255, .55);
+  transform: rotate(55deg);
+  animation: cosmicOrbitReverse 14s linear infinite;
+}
+
+/* CENTER CORE */
+
+.cosmic-planet {
+  position: relative;
+  z-index: 3;
+  width: 67px;
+  height: 67px;
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  background:
+    radial-gradient(circle at 33% 27%,
+      #e0f8ff 0%,
+      #a5a0ff 15%,
+      #7563ed 42%,
+      #29245c 78%,
+      #11162c 100%
+    );
+
+  border: 1px solid rgba(213, 210, 255, .8);
+
+  box-shadow:
+    0 0 18px #917effaa,
+    0 0 45px #716eff77,
+    inset 0 0 17px #ffffff44;
+
+  animation: planetFloat 4s ease-in-out infinite;
+}
+
+.cosmic-planet span {
+  color: white;
+  font-size: 29px;
+  text-shadow: 0 0 18px white;
+  animation: coreFlash 3s ease-in-out infinite;
+}
+
+/* ORBITING LIGHTS */
+
+.cosmic-satellite {
+  position: absolute;
+  z-index: 4;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b7edff;
+  box-shadow: 0 0 13px #6bcfff;
+}
+
+.satellite-one {
+  top: 24px;
+  right: 29px;
+  animation: satelliteFloat 3s ease-in-out infinite;
+}
+
+.satellite-two {
+  bottom: 24px;
+  left: 23px;
+  width: 6px;
+  height: 6px;
+  background: #c4a7ff;
+  box-shadow: 0 0 13px #a18aff;
+  animation: satelliteFloat 4s ease-in-out infinite reverse;
+}
+
+/* ANIMATIONS */
+
+@keyframes cosmicPulse {
+  0%, 100% {
+    opacity: .55;
+    transform: scale(.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes cosmicSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cosmicOrbit {
+  from {
+    transform: rotate(-32deg);
+  }
+  to {
+    transform: rotate(328deg);
+  }
+}
+
+@keyframes cosmicOrbitReverse {
+  from {
+    transform: rotate(55deg);
+  }
+  to {
+    transform: rotate(-305deg);
+  }
+}
+
+@keyframes planetFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes coreFlash {
+  0%, 100% {
+    text-shadow: 0 0 10px white;
+  }
+  50% {
+    text-shadow: 0 0 25px #b9b0ff;
+  }
+}
+
+@keyframes satelliteFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .65;
+  }
+  50% {
+    transform: translateY(-9px);
+    opacity: 1;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .cosmic-centerpiece *,
+  .cosmic-centerpiece {
+    animation: none !important;
+  }
+}
+
 </style>
 </head>
 
@@ -945,7 +1152,24 @@ body::before {
 
       <div class="welcome" id="welcome">
 
-        <div class="welcome-icon">✦</div>
+        
+<div class="cosmic-centerpiece">
+
+  <div class="cosmic-glow"></div>
+
+  <div class="cosmic-ring ring-one"></div>
+  <div class="cosmic-ring ring-two"></div>
+  <div class="cosmic-ring ring-three"></div>
+
+  <div class="cosmic-planet">
+    <span>✦</span>
+  </div>
+
+  <div class="cosmic-satellite satellite-one"></div>
+  <div class="cosmic-satellite satellite-two"></div>
+
+</div>
+
 
         <h1>What can I help you <span>with?</span></h1>
 
