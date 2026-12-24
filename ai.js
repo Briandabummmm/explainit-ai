@@ -453,3 +453,8 @@ document.getElementById("newChat").addEventListener("click", () => {
     }
   ];
 });
+
+// Skip the optional account welcome screen.
+document.getElementById("skipAuth").addEventListener("click", () => {
+  document.getElementById("authScreen").style.display = "none";
+});
