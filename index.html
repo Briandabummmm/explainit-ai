@@ -1625,7 +1625,49 @@ body::before {
     </button>
 
     <p class="auth-note">No account required to use ExplainIt AI.</p>
+    <!-- SIGN UP FORM -->
+<div class="auth-form" id="signupForm" style="display:none;">
 
+  <h2>Create your account</h2>
+  <p>Join ExplainIt AI for free.</p>
+
+  <input type="email" id="signupEmail" placeholder="Email address">
+
+  <input type="password" id="signupPassword" placeholder="Create password">
+
+  <button class="auth-signup" id="signupSubmit">
+    CREATE ACCOUNT
+  </button>
+
+  <button class="auth-skip" id="backFromSignup">
+    ← BACK
+  </button>
+
+  <p id="signupMessage"></p>
+
+</div>
+
+<!-- LOG IN FORM -->
+<div class="auth-form" id="loginForm" style="display:none;">
+
+  <h2>Welcome back</h2>
+  <p>Log in to your ExplainIt AI account.</p>
+
+  <input type="email" id="loginEmail" placeholder="Email address">
+
+  <input type="password" id="loginPassword" placeholder="Password">
+
+  <button class="auth-signup" id="loginSubmit">
+    LOG IN
+  </button>
+
+  <button class="auth-skip" id="backFromLogin">
+    ← BACK
+  </button>
+
+  <p id="loginMessage"></p>
+
+</div>
   </div>
 </div>
   <div class="app">
