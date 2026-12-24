@@ -458,3 +458,35 @@ document.getElementById("newChat").addEventListener("click", () => {
 document.getElementById("skipAuth").addEventListener("click", () => {
   document.getElementById("authScreen").style.display = "none";
 });
+// Account screen navigation
+const authWelcome = document.querySelector(".auth-card");
+const signupForm = document.getElementById("signupForm");
+const loginForm = document.getElementById("loginForm");
+
+document.getElementById("showSignup").addEventListener("click", () => {
+  authWelcome.querySelectorAll(":scope > *").forEach(element => {
+    element.style.display = "none";
+  });
+  signupForm.style.display = "block";
+});
+
+document.getElementById("showLogin").addEventListener("click", () => {
+  authWelcome.querySelectorAll(":scope > *").forEach(element => {
+    element.style.display = "none";
+  });
+  loginForm.style.display = "block";
+});
+
+document.getElementById("backFromSignup").addEventListener("click", () => {
+  signupForm.style.display = "none";
+  authWelcome.querySelectorAll(":scope > *").forEach(element => {
+    element.style.display = "";
+  });
+});
+
+document.getElementById("backFromLogin").addEventListener("click", () => {
+  loginForm.style.display = "none";
+  authWelcome.querySelectorAll(":scope > *").forEach(element => {
+    element.style.display = "";
+  });
+});
