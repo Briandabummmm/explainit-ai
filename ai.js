@@ -21,8 +21,8 @@ const chatHistory = document.getElementById("chatHistory");
 const sendButton = document.getElementById("sendButton");
 const aiStatus = document.getElementById("aiStatus");
 const loadAIButton = document.getElementById("loadAIButton");
-messageInput.disabled = true;
-sendButton.disabled = true;
+
+
 
 const style = document.createElement("style");
 
@@ -158,11 +158,175 @@ const selectedModelId = adapter.features.has("shader-f16")
 
 loadAIButton.addEventListener("click", loadAI);
 
+/* =================================
+   EXPLAINIT AI — BUILT-IN CALCULATOR
+================================= */
+
+function getMathExpression(input) {
+  let text = input.toLowerCase().trim();
+
+  text = text.replace(
+    /^(what is|what's|calculate|compute|evaluate|solve|work out)\s+/i,
+    ""
+  );
+
+  text = text.replace(/[?=]+$/, "").trim();
+
+  text = text
+    .replace(/multiplied by/g, "*")
+    .replace(/divided by/g, "/")
+    .replace(/\btimes\b/g, "*")
+    .replace(/\bplus\b/g, "+")
+    .replace(/\bminus\b/g, "-")
+    .replace(/×/g, "*")
+    .replace(/÷/g, "/");
+
+  text = text.replace(
+    /(\d|\))\s*x\s*(?=\d|\()/g,
+    "$1*"
+  );
+
+  if (!/[+\-*/]/.test(text)) return null;
+
+  if (!/^[\d\s.+\-*/()]+$/.test(text)) {
+    return null;
+  }
+
+  return text;
+}
+
+function calculateExpression(expression) {
+  const tokens = expression.match(
+    /\d+(?:\.\d+)?|[()+\-*/]/g
+  );
+
+  if (
+    !tokens ||
+    tokens.join("") !== expression.replace(/\s+/g, "")
+  ) {
+    throw new Error("Invalid calculation.");
+  }
+
+  let position = 0;
+
+  function parsePrimary() {
+    const token = tokens[position];
+
+    if (token === "+" || token === "-") {
+      position++;
+      const value = parsePrimary();
+      return token === "-" ? -value : value;
+    }
+
+    if (token === "(") {
+      position++;
+
+      const value = parseExpression();
+
+      if (tokens[position] !== ")") {
+        throw new Error("Missing closing parenthesis.");
+      }
+
+      position++;
+      return value;
+    }
+
+    if (token && /^\d+(?:\.\d+)?$/.test(token)) {
+      position++;
+      return Number(token);
+    }
+
+    throw new Error("Invalid expression.");
+  }
+
+  function parseTerm() {
+    let value = parsePrimary();
+
+    while (
+      tokens[position] === "*" ||
+      tokens[position] === "/"
+    ) {
+      const operator = tokens[position++];
+      const right = parsePrimary();
+
+      if (operator === "*") {
+        value *= right;
+      } else {
+        if (right === 0) {
+          throw new Error("Division by zero is not allowed.");
+        }
+
+        value /= right;
+      }
+    }
+
+    return value;
+  }
+
+  function parseExpression() {
+    let value = parseTerm();
+
+    while (
+      tokens[position] === "+" ||
+      tokens[position] === "-"
+    ) {
+      const operator = tokens[position++];
+      const right = parseTerm();
+
+      if (operator === "+") {
+        value += right;
+      } else {
+        value -= right;
+      }
+    }
+
+    return value;
+  }
+
+  const result = parseExpression();
+
+  if (position !== tokens.length || !Number.isFinite(result)) {
+    throw new Error("Invalid calculation.");
+  }
+
+  return Number(result.toPrecision(12)).toString();
+}
+
+function tryCalculate(message) {
+  const expression = getMathExpression(message);
+
+  if (expression === null) return null;
+
+  try {
+    const answer = calculateExpression(expression);
+    return expression + " = " + answer;
+  } catch (error) {
+    return "Calculator: " + error.message;
+  }
+}
+
 // Send a question to the AI.
 async function sendMessage(text) {
   const message = text.trim();
 
   if (!message || isGenerating) return;
+  
+  const calculation = tryCalculate(message);
+
+  if (calculation !== null) {
+    welcome.style.display = "none";
+
+    addMessage("user", message);
+    addMessage("assistant", calculation);
+
+    const historyItem = document.createElement("div");
+    historyItem.className = "history-item";
+    historyItem.textContent = message;
+    chatHistory.prepend(historyItem);
+
+    messageInput.value = "";
+    return;
+  }
 
   if (!engine) {
     addMessage(
