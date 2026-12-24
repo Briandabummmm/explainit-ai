@@ -6,7 +6,7 @@ const MODEL_ID_F32 = "SmolLM2-360M-Instruct-q4f32_1-MLC";
 let engine = null;
 let isLoading = false;
 let isGenerating = false;
-
+let generationController = null;
 let conversation = [
   {
     role: "system",
@@ -19,6 +19,7 @@ const messages = document.getElementById("messages");
 const welcome = document.getElementById("welcome");
 const chatHistory = document.getElementById("chatHistory");
 const sendButton = document.getElementById("sendButton");
+const stopButton = document.getElementById("stopButton");
 const aiStatus = document.getElementById("aiStatus");
 const loadAIButton = document.getElementById("loadAIButton");
 
@@ -157,7 +158,7 @@ const selectedModelId = adapter.features.has("shader-f16")
 }
 
 loadAIButton.addEventListener("click", loadAI);
-
+stopButton.addEventListener("click", stopGenerating);
 /* =================================
    EXPLAINIT AI — BUILT-IN CALCULATOR
 ================================= */
@@ -357,13 +358,17 @@ async function sendMessage(text) {
 
   isGenerating = true;
   setStatus("AI THINKING...", "loading");
-
+   stopButton.hidden = false;
+    sendButton.hidden = true;
   try {
-    const response = await engine.chat.completions.create({
-      messages: conversation,
-      temperature: 0.7,
-      max_tokens: 400
-    });
+  generationController = new AbortController();
+
+const response = await engine.chat.completions.create({
+  messages: conversation,
+  temperature: 0.7,
+  max_tokens: 400,
+  
+});
 
     const answer =
       response.choices[0]?.message?.content ||
@@ -390,9 +395,16 @@ async function sendMessage(text) {
 
   } finally {
     isGenerating = false;
+    stopButton.hidden = true;
+    sendButton.hidden = false;
   }
 }
+function stopGenerating() {
+  if (!isGenerating || !engine) return;
 
+  engine.interruptGenerate();
+  setStatus("GENERATION STOPPED", "ready");
+}
 // Intercept the existing send button.
 document.addEventListener("click", (event) => {
   if (event.target.closest("#sendButton")) {
