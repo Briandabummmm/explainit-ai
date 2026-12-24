@@ -393,7 +393,20 @@ body {
   cursor: pointer;
   transition: .2s;
 }
+.stop-button {
+  background: #c8102e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 12px;
+}
 
+.stop-button:hover {
+  background: #ed2345;
+}
 .send-button:hover {
   background: #a49cff;
   transform: translateY(-2px);
@@ -1601,7 +1614,9 @@ body::before {
 
         <div class="input-bottom">
           <span class="input-hint">Ask anything. Explore everything.</span>
-
+            <button id="stopButton" class="stop-button" hidden>
+  STOP GENERATING
+</button>
           <button class="send-button" id="sendButton" aria-label="Send message">
             ↑
           </button>
