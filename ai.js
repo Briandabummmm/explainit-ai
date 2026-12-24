@@ -507,10 +507,12 @@ document.getElementById("signupSubmit").addEventListener("click", async () => {
   message.textContent = "Creating your account...";
 
   const { data, error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password
-  });
-
+  email: email,
+  password: password,
+  options: {
+    emailRedirectTo: "https://briandabummmm.github.io/explainit-ai/"
+  }
+});
   if (error) {
     message.textContent = error.message;
     return;
