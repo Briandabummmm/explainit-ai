@@ -463,30 +463,37 @@ const authWelcome = document.querySelector(".auth-card");
 const signupForm = document.getElementById("signupForm");
 const loginForm = document.getElementById("loginForm");
 
-document.getElementById("showSignup").addEventListener("click", () => {
-  authWelcome.querySelectorAll(":scope > *").forEach(element => {
+function showWelcome() {
+  authWelcome.querySelectorAll(
+    ":scope > *:not(#signupForm):not(#loginForm)"
+  ).forEach(element => {
+    element.style.display = "";
+  });
+
+  signupForm.style.display = "none";
+  loginForm.style.display = "none";
+}
+
+function showAccountForm(form) {
+  authWelcome.querySelectorAll(
+    ":scope > *:not(#signupForm):not(#loginForm)"
+  ).forEach(element => {
     element.style.display = "none";
   });
-  signupForm.style.display = "block";
+
+  signupForm.style.display = "none";
+  loginForm.style.display = "none";
+
+  form.style.display = "block";
+}
+
+document.getElementById("showSignup").addEventListener("click", () => {
+  showAccountForm(signupForm);
 });
 
 document.getElementById("showLogin").addEventListener("click", () => {
-  authWelcome.querySelectorAll(":scope > *").forEach(element => {
-    element.style.display = "none";
-  });
-  loginForm.style.display = "block";
+  showAccountForm(loginForm);
 });
 
-document.getElementById("backFromSignup").addEventListener("click", () => {
-  signupForm.style.display = "none";
-  authWelcome.querySelectorAll(":scope > *").forEach(element => {
-    element.style.display = "";
-  });
-});
-
-document.getElementById("backFromLogin").addEventListener("click", () => {
-  loginForm.style.display = "none";
-  authWelcome.querySelectorAll(":scope > *").forEach(element => {
-    element.style.display = "";
-  });
-});
+document.getElementById("backFromSignup").addEventListener("click", showWelcome);
+document.getElementById("backFromLogin").addEventListener("click", showWelcome);
