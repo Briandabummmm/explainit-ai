@@ -1443,13 +1443,192 @@ body::before {
     font-size: 18px;
   }
 }
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at top, #18213b, #080b14 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+}
 
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 38px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 22px;
+  background: rgba(15,20,35,0.94);
+  box-shadow: 0 0 60px rgba(90,110,255,0.12);
+  text-align: center;
+}
+
+.auth-logo {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.auth-logo span {
+  color: #ed2345;
+}
+
+.auth-tagline {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #929bb5;
+  margin: 8px 0 28px;
+}
+
+.auth-card h1 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.auth-description {
+  color: #aab2c8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.auth-features {
+  display: grid;
+  gap: 12px;
+  margin: 28px 0;
+  text-align: left;
+}
+
+.auth-feature {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.045);
+}
+
+.auth-feature span {
+  color: #ed2345;
+  font-size: 25px;
+}
+
+.auth-feature strong {
+  font-size: 14px;
+}
+
+.auth-feature p {
+  color: #929bb5;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.auth-signup,
+.auth-login,
+.auth-skip {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.auth-signup {
+  background: #c8102e;
+  color: white;
+  border: none;
+}
+
+.auth-signup:hover {
+  background: #ed2345;
+}
+
+.auth-login {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+}
+
+.auth-skip {
+  background: transparent;
+  border: none;
+  color: #aab2c8;
+}
+
+.auth-note {
+  color: #727d99;
+  font-size: 11px;
+  margin-top: 16px;
+}
+
+@media (max-width: 500px) {
+  .auth-card {
+    padding: 25px 20px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<div class="app">
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+
+    <div class="auth-logo">ExplainIt <span>AI</span></div>
+    <p class="auth-tagline">INTELLIGENCE, EXPANDED</p>
+
+    <h1>Take your AI experience further.</h1>
+    <p class="auth-description">
+      Create a free account to unlock extra features,
+      or continue straight to ExplainIt AI.
+    </p>
+
+    <div class="auth-features">
+      <div class="auth-feature">
+        <span>✦</span>
+        <div>
+          <strong>Saved conversations</strong>
+          <p>Keep your chats and return to them later.</p>
+        </div>
+      </div>
+
+      <div class="auth-feature">
+        <span>◷</span>
+        <div>
+          <strong>Chat history</strong>
+          <p>Access your previous conversations.</p>
+        </div>
+      </div>
+
+      <div class="auth-feature">
+        <span>◎</span>
+        <div>
+          <strong>Personal account</strong>
+          <p>Keep your account and chats organized.</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="auth-signup" id="showSignup">
+      CREATE FREE ACCOUNT
+    </button>
+
+    <button class="auth-login" id="showLogin">
+      LOG IN
+    </button>
+
+    <button class="auth-skip" id="skipAuth">
+      SKIP FOR NOW →
+    </button>
+
+    <p class="auth-note">No account required to use ExplainIt AI.</p>
+
+  </div>
+</div>
+  <div class="app">
 
   <!-- SIDEBAR -->
 
