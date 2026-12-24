@@ -1,4 +1,10 @@
+const SUPABASE_URL = "https://qgsoynxdscohsqkkmplk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jmHOv1UFilYfSaeaMGS68g_aXZCehPy";
 
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 const MODEL_ID_F16 = "SmolLM2-360M-Instruct-q4f16_1-MLC";
 
 const MODEL_ID_F32 = "SmolLM2-360M-Instruct-q4f32_1-MLC";
