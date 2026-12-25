@@ -1458,7 +1458,10 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: radial-gradient(circle at top, #18213b, #080b14 65%);
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(0,180,255,0.18), transparent 45%),
+    radial-gradient(ellipse at 80% 75%, rgba(150,60,255,0.2), transparent 45%),
+    linear-gradient(135deg, #050816, #10132b, #070b19);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -1470,11 +1473,15 @@ body::before {
   width: 100%;
   max-width: 480px;
   padding: 38px;
-  border: 1px solid rgba(255,255,255,0.12);
+  border: 1px solid rgba(100,210,255,0.3);
   border-radius: 22px;
-  background: rgba(15,20,35,0.94);
-  box-shadow: 0 0 60px rgba(90,110,255,0.12);
+  background: rgba(10,16,35,0.88);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 0 25px rgba(0,180,255,0.12),
+    0 0 60px rgba(130,70,255,0.12);
   text-align: center;
+  color: #f4f8ff;
 }
 
 .auth-logo {
@@ -1495,8 +1502,13 @@ body::before {
 }
 
 .auth-card h1 {
-  font-size: 27px;
-  margin-bottom: 12px;
+  font-size: 29px;
+  margin-bottom: 14px;
+  color: #f4f8ff;
+  text-shadow:
+    0 0 8px rgba(0, 200, 255, 0.8),
+    0 0 20px rgba(120, 80, 255, 0.5);
+  letter-spacing: 1px;
 }
 
 .auth-description {
