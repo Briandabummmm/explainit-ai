@@ -510,7 +510,7 @@ document.getElementById("signupSubmit").addEventListener("click", async () => {
   email: email,
   password: password,
   options: {
-    emailRedirectTo: "https://briandabummmm.github.io/explainit-ai/"
+   emailRedirectTo: "https://briandabummmm.github.io/"
   }
 });
   if (error) {
