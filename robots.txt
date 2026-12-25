@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://briandabummmm.github.io/explainit-ai/sitemap.xml
